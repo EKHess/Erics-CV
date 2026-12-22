@@ -113,19 +113,20 @@
   \hangindent=1.1em\hangafter=0 Supervisor(s): #3. \ #4.\par
   \vspace{0.3ex}{\leftskip=1.1em\small #5\par}\vspace{0.5ex}}
 
-% Teaching-assistant table:
-%   \begin{taentries}
-%     \ta{term / dates}{course code: course title}{instructor(s)}{duties}
-%   \end{taentries}
-\newenvironment{taentries}
+% Teaching record (newest first): lectures, tutorials, camps, TA positions
+%   \begin{teaching}
+%     \teach{date}{role}{course or program}{where / audience}{topics or duties}
+%   \end{teaching}
+% Leave the fifth argument empty {} if there is no detail line.
+\newenvironment{teaching}
   {\setlength{\LTpre}{0.5ex}\setlength{\LTpost}{0.5ex}%
-   \begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.2in}>{\raggedright\arraybackslash}p{2.55in}>{\raggedright\arraybackslash}p{2.25in}@{}}
-   \textbf{Term} & \textbf{Course} & \textbf{Primary instructor(s)}\\[0.3ex]\hline\noalign{\vspace{0.4ex}}
+   \begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.28in}>{\raggedright\arraybackslash}p{1.1in}>{\raggedright\arraybackslash}p{2.2in}>{\raggedright\arraybackslash}p{1.42in}@{}}
+   \textbf{Date} & \textbf{Role} & \textbf{Course or program} & \textbf{Where / audience}\\[0.3ex]\hline\noalign{\vspace{0.4ex}}
    \endhead}
   {\end{longtable}}
-\newcommand{\ta}[4]{#1 & #2 & #3\\
-  \if\relax\detokenize{#4}\relax\else & \small\emph{#4} & \\ \fi
-  \noalign{\vspace{0.3ex}}}
+\newcommand{\teach}[5]{#1 & #2 &
+  #3\if\relax\detokenize{#5}\relax\else\newline{\small\emph{#5}}\fi & #4\\
+  \noalign{\vspace{0.4ex}}}
 
 % Awards table:
 %   \begin{awards}
@@ -257,16 +258,17 @@
 \subhead{SCIENCE COMMUNICATION}
 \talk{Nov.\ 30, 2026}{``Building a Coarse-Grained Model of Peptide Nucleic Acid Using Automatic Differentiation''}{Research presentation on M.Sc.\ work, biochemistry seminar group, University of Calgary}{}
 \talk{Nov.\ 26, 2026}{``Building Blocks''}{Three Minute Thesis (3MT) presentation in Scientific Communication and Effectiveness (SCIE 675), University of Calgary}{Top marks and ratings from peers, instructor and teaching assistant}
-\talk{Nov.\ 19, 2026}{Physical Foundations, Approximations, and Limitations of Course-Grained Models for Biomolecular Systems}{Seminar talk, Department of Biological Sciences, University of Calgary}{Coarse-grained models of proteins, DNA and water}
+\talk{Nov.\ 19, 2026}{Physical Foundations, Approximations, and Limitations of Coarse-Grained Models for Biomolecular Systems}{Seminar talk, Department of Biological Sciences, University of Calgary}{Coarse-grained models of proteins, DNA and water}
 \talk{Nov.\ 16, 2026}{Poster on M.Sc.\ research ``Building a Coarse-Grained Model of Peptide Nucleic Acid Using Automatic Differentiation''}{BioSci Open House, University of Calgary}{}
 
 \subhead{TEACHING EXPERIENCE}
-\talk{Sept.\ 2, 2026}{Mathematics for Physical Biochemistry}{3-hour tutorial, BCEM 471 (Physical Biochemistry), University of Calgary}{Dimensional analysis; combinatorics and factorials; probability; Stirling's approximation; calculus; basic trigonometry; probability distributions and averages; classical waves}
-\vspace{0.6ex}
-\bitem{Teaching Assistant, University of Calgary: see \emph{Teaching Assistantships} under Employment History.}
-\bitem{Summer camp instructor, RAO (2022): weekly camps for about 40 students aged 8--12 on Newton's laws, aviation and astrophysics.}
-\bitem{Remote educational programs for Alberta school classes during the COVID-19 pandemic, RAO (2021).}
-\bitem{\fillin{Guest lectures, tutorials, course development or teaching training (e.g.\ GROMACS/VMD lab preparation).}}
+% Newest first; one \teach row per lecture, tutorial, camp, class or TA position.
+\begin{teaching}
+\teach{\fillin{Term 20XX}}{Teaching assistant}{\fillin{Course code: title}}{University of Calgary; \fillin{Dr.\ Instructor}}{\fillin{Duties (optional)}}
+\teach{Sept.\ 2, 2026}{Tutorial (3 hours)}{BCEM 471 (Physical Biochemistry): Mathematics for Physical Biochemistry}{University of Calgary}{Dimensional analysis; combinatorics and factorials; probability; Stirling's approximation; calculus; basic trigonometry; probability distributions and averages; classical waves}
+\teach{Jul.\ -- Aug.\ 2022}{Camp instructor}{Weekly summer camps}{RAO; about 40 students aged 8--12}{Newton's laws, aviation and astrophysics}
+\teach{Nov.\ -- Dec.\ 2021}{Volunteer}{Remote educational programs during the COVID-19 pandemic}{RAO; Alberta school classes}{}
+\end{teaching}
 
 \subhead{SUPERVISION AND MENTORSHIP}
 \bitem{Coordinator of Volunteers, RAO (Dec.\ 2021 -- Sept.\ 2024): coordinated a team of more than 70 university volunteers; ran telescope and technical training, outreach events and the volunteer community.}
@@ -347,7 +349,6 @@
 % ------------------------------------------------------------------
 \sechead{EMPLOYMENT HISTORY}
 
-\subhead{RESEARCH AND OTHER POSITIONS}
 \entry{May 2026 -- present}{Graduate Research Assistant -- Engel Lab, University of Calgary}{Supervisor: Dr.\ Megan Engel \fillin{phone / email}}
 \entry{May 2025 -- Apr.\ 2026}{Undergraduate Research Assistant -- Engel Lab, University of Calgary}{Supervisor: Dr.\ Megan Engel}
 \entry{Apr.\ 2023 -- Aug.\ 2024}{Astrophysics Intern -- Rothney Astrophysical Observatory, Priddis, Alberta}{Supervisors: Dr.\ Phil Langill (RAO); Dr.\ D.~D.\ Balam (DAO) \fillin{contact}}
@@ -355,12 +356,6 @@
 \entry{Jun.\ -- Sept.\ 2022}{Summer Student -- Rothney Astrophysical Observatory}{}
 \entry{Nov.\ -- Dec.\ 2021}{Volunteer -- Rothney Astrophysical Observatory}{}
 \entry{Apr.\ 2019 -- Mar.\ 2020}{Crew Member -- McDonald's, Calgary, Alberta}{}
-
-\subhead{TEACHING ASSISTANTSHIPS}
-\begin{taentries}
-\ta{\fillin{Fall 20XX}}{\fillin{BIOL XXX}: \fillin{Course title}}{\fillin{Dr.\ Instructor}}{\fillin{Duties, e.g.\ labs, tutorials, grading (optional)}}
-\ta{\fillin{Winter 20XX}}{\fillin{PHYS XXX}: \fillin{Course title}}{\fillin{Dr.\ Instructor}}{}
-\end{taentries}
 
 % ------------------------------------------------------------------
 \sechead{TECHNICAL SKILLS}
