@@ -1,0 +1,393 @@
+\documentclass[10pt]{article}
+% ==================================================================
+%  CURRICULUM VITAE -- Eric Hess
+%  Styled after the "Jo-Anne C. Brown" resume template.
+%
+%  QUICK GUIDE
+%   * Anything in red [brackets] is a placeholder: search for \fillin.
+%   * Set \showfillinsfalse (below) to hide every placeholder at once
+%     when you print a clean copy.
+%   * Contact details live in the "Personal details" block below.
+%   * Publications number themselves in REVERSE order. Just add new
+%     \pub{...} entries at the TOP of the list (compile twice).
+%   * See the "Helper commands" block for every macro and its arguments.
+% ==================================================================
+
+% ------------------------------------------------------------------
+%  Page layout
+% ------------------------------------------------------------------
+\usepackage[letterpaper,top=0.9in,bottom=0.8in,left=1in,right=1in]{geometry}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{blindtext}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% ------------------------------------------------------------------
+%  Personal details -- edit these
+% ------------------------------------------------------------------
+\newcommand{\cvname}{Eric Hess}
+\newcommand{\cvdept}{Centre for Molecular Simulations, Engel Lab}
+\newcommand{\cvinst}{University of Calgary}
+\newcommand{\cvaddress}{\fillin{Street address, Calgary, AB \ Postal code}}
+\newcommand{\cvemail}{\fillin{email@ucalgary.ca}}
+\newcommand{\cvphone}{\fillin{(403) XXX-XXXX}}
+\newcommand{\cvweb}{\href{https://eric-hess-portfolio.vercel.app/home}{eric-hess-portfolio.vercel.app}}
+\newcommand{\cvlinkedin}{\href{https://www.linkedin.com/in/ehess51/}{linkedin.com/in/ehess51}}
+\newcommand{\cvorcid}{\fillin{ORCID 0000-0000-0000-0000}}
+\newcommand{\cvdate}{December 2026}   % "last updated" date in the footer
+
+% ------------------------------------------------------------------
+%  Placeholders
+% ------------------------------------------------------------------
+\newif\ifshowfillins
+\showfillinstrue            % <- change to \showfillinsfalse to hide them
+\newcommand{\fillin}[1]{\ifshowfillins\leavevmode{\color{red}[#1]}\fi}
+
+% ------------------------------------------------------------------
+%  Running footer: name, page X of Y, last updated
+% ------------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize \cvname\ -- Curriculum Vitae}
+\fancyfoot[C]{\footnotesize Page \thepage\ of \pageref{LastPage}}
+\fancyfoot[R]{\footnotesize Updated \cvdate}
+
+% ------------------------------------------------------------------
+%  Helper commands
+% ------------------------------------------------------------------
+% Your name, bolded, for author lists
+\newcommand{\me}{\textbf{E.~Hess}}
+
+% Big centred section heading, e.g. EDUCATION
+\newcommand{\sechead}[1]{%
+  \par\vspace{2.2ex}%
+  {\centering\large\bfseries #1\par}\nopagebreak\vspace{0.9ex}\nopagebreak}
+
+% Small left-aligned sub-heading, e.g. RESEARCH EXPERIENCE
+\newcommand{\subhead}[1]{%
+  \par\vspace{1.1ex}%
+  {\bfseries #1}\par\nopagebreak\vspace{0.5ex}\nopagebreak}
+
+% Bullet line with a hanging indent so wrapped text lines up
+\newcommand{\bitem}[1]{%
+  \par\hangindent=1.1em\hangafter=1
+  \makebox[1.1em][l]{$\bullet$}#1\par}
+
+% Asterisk line, as in the template's "Highlights" list
+\newcommand{\hitem}[1]{%
+  \par\hangindent=1.1em\hangafter=1
+  \makebox[1.1em][l]{*}#1\par}
+
+% Width of the date column used by \entry and the tables
+\newlength{\datewidth}
+\setlength{\datewidth}{1.45in}
+
+% Dated entry: \entry{dates}{position -- organisation}{indented detail line}
+% Leave the third argument empty {} if there is no detail line.
+\newcommand{\entry}[3]{%
+  \par\vspace{0.35ex}\noindent
+  \begin{tabular}[t]{@{}>{\raggedright\arraybackslash}p{\datewidth}@{}>{\raggedright\arraybackslash}p{\dimexpr\textwidth-\datewidth\relax}@{}}
+    #1 & #2 \\
+    \if\relax\detokenize{#3}\relax\else & \hspace*{2.5em}#3 \\ \fi
+  \end{tabular}\par}
+
+% Bullets indented under an \entry:
+%   \begin{entrybullets} \bitem{...} \bitem{...} \end{entrybullets}
+\newenvironment{entrybullets}
+  {\par\vspace{0.2ex}\begingroup\leftskip=\datewidth}
+  {\par\endgroup\vspace{0.4ex}}
+
+% Degree line: \degree{degree, program}{institution, city}{dates}{detail}
+\newcommand{\degree}[4]{%
+  \entry{#3}{\textbf{#1} -- #2}{#4}}
+
+% Thesis block: \thesis{level}{title}{supervisor(s)}{status/dates}{abstract}
+\newcommand{\thesis}[5]{%
+  \par\vspace{0.6ex}\noindent\textbf{#1:} \emph{#2}\par
+  \hangindent=1.1em\hangafter=0 Supervisor(s): #3. \ #4.\par
+  \vspace{0.3ex}{\leftskip=1.1em\small #5\par}\vspace{0.5ex}}
+
+% Teaching-assistant table:
+%   \begin{taentries}
+%     \ta{term / dates}{course code: course title}{instructor(s)}{duties}
+%   \end{taentries}
+\newenvironment{taentries}
+  {\setlength{\LTpre}{0.5ex}\setlength{\LTpost}{0.5ex}%
+   \begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.2in}>{\raggedright\arraybackslash}p{2.55in}>{\raggedright\arraybackslash}p{2.25in}@{}}
+   \textbf{Term} & \textbf{Course} & \textbf{Primary instructor(s)}\\[0.3ex]\hline\noalign{\vspace{0.4ex}}
+   \endhead}
+  {\end{longtable}}
+\newcommand{\ta}[4]{#1 & #2 & #3\\
+  \if\relax\detokenize{#4}\relax\else & \small\emph{#4} & \\ \fi
+  \noalign{\vspace{0.3ex}}}
+
+% Awards table:
+%   \begin{awards}
+%     \award{year}{award name}{granting body}{value}
+%   \end{awards}
+\newenvironment{awards}
+  {\setlength{\LTpre}{0.5ex}\setlength{\LTpost}{0.5ex}%
+   \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.75in}>{\raggedright\arraybackslash}p{2.7in}>{\raggedright\arraybackslash}p{1.85in}>{\raggedleft\arraybackslash}p{0.7in}@{}}
+   \textbf{Year} & \textbf{Award} & \textbf{Granted by} & \textbf{Value}\\[0.3ex]\hline\noalign{\vspace{0.4ex}}
+   \endhead}
+  {\end{longtable}}
+\newcommand{\award}[4]{#1 & #2 & #3 & #4\\ \noalign{\vspace{0.4ex}}}
+
+% ---- Publications, numbered in reverse ---------------------------
+%   \begin{publist}{key}      % key = any unique word per list
+%     \pub{authors}{title}{venue, number}{date}{identifier / note}
+%   \end{publist}
+% Write entries newest first. The newest gets the highest number.
+% The list total is stored in the .aux file, so compile twice.
+\newcounter{pubindex}
+\makeatletter
+\newcommand{\pub@key}{}
+\newenvironment{publist}[1]
+  {\renewcommand{\pub@key}{#1}\setcounter{pubindex}{0}\par\vspace{0.3ex}}
+  {\immediate\write\@auxout{\string\expandafter\string\gdef
+     \string\csname\space pubtotal@\pub@key\string\endcsname{\arabic{pubindex}}}%
+   \par}
+\newcommand{\pubnumber}{%
+  \@ifundefined{pubtotal@\pub@key}{??}%
+    {\the\numexpr\csname pubtotal@\pub@key\endcsname-\value{pubindex}+1\relax}}
+\newcommand{\pub}[5]{%
+  \stepcounter{pubindex}%
+  \par\vspace{0.45ex}\hangindent=2.3em\hangafter=1\noindent
+  \makebox[2.3em][l]{[\pubnumber]}%
+  #1 (#4). \emph{#2}. #3%
+  \if\relax\detokenize{#5}\relax.\else. {\small #5}\fi\par}
+\makeatother
+% Shorthands for venues
+\newcommand{\mpec}[1]{Minor Planet Electronic Circular, MPEC~#1}
+\newcommand{\tns}[1]{Transient Name Server AstroNote~#1}
+\newcommand{\bib}[1]{ADS: \texttt{#1}}
+
+% Talks / outreach: \talk{date}{title}{event, place}{note}
+\newcommand{\talk}[4]{%
+  \entry{#1}{\emph{#2} -- #3}{#4}}
+
+\begin{document}
+
+% ------------------------------------------------------------------
+%  Header (same layout as the template)
+% ------------------------------------------------------------------
+{\bfseries\Large \cvname}\\[0.4ex]
+\cvdept \hfill \cvemail\\
+\cvinst \hfill \cvphone\\
+\cvaddress \hfill \cvweb\\
+\cvorcid \hfill \cvlinkedin
+
+\vspace{3ex}
+\begin{center}
+  {\large\bfseries Curriculum Vitae}
+\end{center}
+
+% ------------------------------------------------------------------
+\sechead{HIGHLIGHTS OF QUALIFICATIONS}
+
+\begin{center}
+\begin{minipage}{0.86\textwidth}
+\hitem{Graduate researcher building machine-learning-trained, coarse-grained models of DNA, RNA and PNA (Python, JAX, JAX-MD, oxDNA) on high-performance computing clusters.}
+\hitem{29 non-refereed data publications (Minor Planet Center, Transient Name Server, CBET) from more than 800 hours as telescope operator and co-investigator on the DAO Optical Transient and Spaceguard near-Earth object surveys.}
+\hitem{Minor planet (542568) Erichess named in my honour by its discoverer, D.~D.~Balam.}
+\hitem{Award-winning science communicator; coordinated more than 70 outreach volunteers at the Rothney Astrophysical Observatory.}
+\end{minipage}
+\end{center}
+
+% ------------------------------------------------------------------
+\sechead{EDUCATION}
+
+\degree{M.Sc.\ in \fillin{Program}}
+       {University of Calgary, Calgary, Alberta}
+       {2026 -- \fillin{exp.\ 20XX}}
+       {Supervisor: Dr.\ Megan Engel, Centre for Molecular Simulations}
+\degree{B.Sc.\ in Astrophysics \fillin{(Honours)}, Co-operative Education}
+       {University of Calgary, Calgary, Alberta}
+       {\fillin{20XX} -- \fillin{2026}}
+       {\fillin{Distinction / GPA, if you want to list it}}
+
+% ------------------------------------------------------------------
+\sechead{RESEARCH, TEACHING AND SUPERVISORY EXPERIENCE}
+
+\subhead{THESIS RESEARCH}
+\thesis{M.Sc.\ thesis (in progress)}
+       {\fillin{Thesis title}}
+       {Dr.\ Megan Engel}
+       {Centre for Molecular Simulations, University of Calgary, 2026 -- present}
+       {I train coarse-grained models of nucleic acids (DNA, RNA and peptide nucleic acid, PNA) with machine learning so that simulations better reproduce experimental observables. The aim is to help answer applied questions, such as whether these self-assembled structures can deliver drugs in nanoscale packages, or be programmed to correct misexpressed genes. \fillin{Add a sentence on your specific question and approach.}}
+
+\thesis{B.Sc.\ honours thesis}
+       {\fillin{Thesis title}}
+       {\fillin{Supervisor}}
+       {\fillin{Department, year}}
+       {\fillin{Replace with your abstract.} \blindtext}
+
+\subhead{RESEARCH EXPERIENCE}
+\entry{May 2026 -- present}{\textbf{Graduate Research Assistant} -- Engel Lab, University of Calgary}{}
+\begin{entrybullets}
+\bitem{Molecular simulations of DNA, RNA and PNA with coarse-grained models trained by machine learning (JAX, JAX-MD, oxDNA).}
+\bitem{Large-scale simulation and data workflows on Linux HPC clusters with SLURM; reproducible, modular research code.}
+\bitem{Works with experimental partners to bring measured data into training pipelines and to validate simulations.}
+\end{entrybullets}
+
+\entry{May 2025 -- Apr.\ 2026}{\textbf{Undergraduate Research Assistant} -- Engel Lab, University of Calgary}{}
+\begin{entrybullets}
+\bitem{Graph neural networks that learn pair interactions between particles from molecular dynamics and experimental data.}
+\bitem{Scalable training and evaluation pipelines on HPC clusters in Python, JAX and JAX-MD; codebase shared by collaborators at NYU, Harvard and OpenAI.}
+\end{entrybullets}
+
+\entry{Apr.\ 2023 -- Aug.\ 2024}{\textbf{Astrophysics Intern (co-op)} -- Rothney Astrophysical Observatory (RAO), University of Calgary}{In collaboration with Dr.\ D.~D.\ Balam, Dominion Astrophysical Observatory (DAO), NRC Canada}
+\begin{entrybullets}
+\bitem{Co-investigator on the DAO Optical Transient survey and Spaceguard near-Earth object survey for 11 months; more than 800 hours operating the 0.76-m Baker-Nunn Schmidt telescope.}
+\bitem{Astrometry and photometry of 61 objects (45 optical transients, 9 comets, 7 near-Earth and potentially hazardous objects), reported to the Minor Planet Center and Transient Name Server.}
+\bitem{Reduced multi-terabyte datasets on CANFAR with IRAF and custom Python routines, saving more than 20 hours of manual processing per week; automated observing on the SkyNet Robotic Telescope Network.}
+\end{entrybullets}
+
+\entry{Jun.\ -- Sept.\ 2022}{\textbf{Summer Student} -- Rothney Astrophysical Observatory}{}
+\begin{entrybullets}
+\bitem{Trained on and operated four research-grade telescopes; white-light and H-alpha solar imaging.}
+\end{entrybullets}
+
+\subhead{SCIENCE COMMUNICATION}
+\talk{Nov.\ 30, 2026}{``Building a Coarse-Grained Model of Peptide Nucleic Acid Using Automatic Differentiation''}{Research presentation on M.Sc.\ work, biochemistry seminar group, University of Calgary}{}
+\talk{Nov.\ 26, 2026}{``Building Blocks''}{Three Minute Thesis (3MT) presentation in Scientific Communication and Effectiveness (SCIE 675), University of Calgary}{Top marks and ratings from peers, instructor and teaching assistant}
+\talk{Nov.\ 19, 2026}{Physical Foundations, Approximations, and Limitations of Course-Grained Models for Biomolecular Systems}{Seminar talk, Department of Biological Sciences, University of Calgary}{Coarse-grained models of proteins, DNA and water}
+\talk{Nov.\ 16, 2026}{Poster on M.Sc.\ research ``Building a Coarse-Grained Model of Peptide Nucleic Acid Using Automatic Differentiation''}{BioSci Open House, University of Calgary}{}
+
+\subhead{TEACHING EXPERIENCE}
+\talk{Sept.\ 2, 2026}{Mathematics for Physical Biochemistry}{3-hour tutorial, BCEM 471 (Physical Biochemistry), University of Calgary}{Dimensional analysis; combinatorics and factorials; probability; Stirling's approximation; calculus; basic trigonometry; probability distributions and averages; classical waves}
+\vspace{0.6ex}
+\bitem{Teaching Assistant, University of Calgary: see \emph{Teaching Assistantships} under Employment History.}
+\bitem{Summer camp instructor, RAO (2022): weekly camps for about 40 students aged 8--12 on Newton's laws, aviation and astrophysics.}
+\bitem{Remote educational programs for Alberta school classes during the COVID-19 pandemic, RAO (2021).}
+\bitem{\fillin{Guest lectures, tutorials, course development or teaching training (e.g.\ GROMACS/VMD lab preparation).}}
+
+\subhead{SUPERVISION AND MENTORSHIP}
+\bitem{Coordinator of Volunteers, RAO (Dec.\ 2021 -- Sept.\ 2024): coordinated a team of more than 70 university volunteers; ran telescope and technical training, outreach events and the volunteer community.}
+\bitem{\fillin{Undergraduate or summer students you have mentored or co-supervised: name, program, dates, project.}}
+
+\subhead{SERVICE AND LEADERSHIP}
+\bitem{Designed the 2024 logo for the RAO volunteer team.}
+\bitem{\fillin{Committees, student societies, peer review, event organisation.}}
+
+% ------------------------------------------------------------------
+\sechead{PUBLICATIONS}
+
+\subhead{REFEREED PUBLICATIONS}
+% Newest first. Example:
+% \pub{A.~Author, \me, M.~Engel}{Title of the paper}{\emph{Journal} \textbf{12}, 345}{2027}{doi:10.xxxx/xxxxx}
+\begin{publist}{ref}
+\pub{\fillin{Authors, with \me}}{\fillin{Title}}{\fillin{Journal, volume, pages}}{\fillin{Year}}{\fillin{DOI}}
+\end{publist}
+
+\subhead{NON-REFEREED PUBLICATIONS}
+{\small Observational data reports to the IAU Minor Planet Center (MPEC), the Transient Name Server (TNS) and the Central Bureau for Astronomical Telegrams (CBET). For MPECs the circular is issued by MPC staff and the observers are listed inside it.\par}
+\begin{publist}{nonref}
+\pub{MPC Staff; observers D.~D.~Balam, C.~E.~Spratt, D.~W.~E.~Green, \me}{2025 HA}{\mpec{2025-H09}}{2025 Apr.}{\bib{2025MPEC....H....9D}}
+\pub{MPC Staff; observers incl.\ \me}{A/2024 W2}{\mpec{2024-Y249}}{2024 Dec.}{\bib{2024MPEC....Y..249S}}
+\pub{MPC Staff; observers incl.\ \me}{2024 WY70}{\mpec{2024-X283}}{2024 Dec.}{\bib{2024MPEC....X..283R}}
+\pub{MPC Staff; observers incl.\ \me}{Observations and Orbits of Comets and A/ Objects}{\mpec{2024-U109}}{2024 Oct.}{\bib{2024MPEC....U..109D}}
+\pub{MPC Staff; observers incl.\ \me}{Observations and Orbits of Comets and A/ Objects}{\mpec{2024-U18}}{2024 Oct.}{\bib{2024MPEC....U...18L}}
+\pub{MPC Staff; observers incl.\ \me}{Comet P/2024 T2 (Rankin)}{\mpec{2024-U16}}{2024 Oct.}{\bib{2024MPEC....U...16L}}
+\pub{D.~D.~Balam, \me}{DAO photometric follow-up of selected transients (Oct.\ 2024 -- II)}{\tns{2024-296}}{2024 Oct.}{\bib{2024TNSAN.296....1B}}
+\pub{MPC Staff; observers incl.\ \me}{Comet P/2024 S2 (Rankin)}{\mpec{2024-T259}}{2024 Oct.}{\bib{2024MPEC....T..259R}}
+\pub{D.~D.~Balam, C.~E.~Spratt, \me, D.~W.~E.~Green (observers)}{Comet P/2024 S2 (Rankin)}{Central Bureau Electronic Telegram, CBET~5457}{2024 Oct.}{\bib{2024CBET.5457....1R}}
+\pub{D.~D.~Balam, \me}{DAO photometric follow-up of selected transients (Oct.\ 2024)}{\tns{2024-283}}{2024 Oct.}{\bib{2024TNSAN.283....1B}}
+\pub{MPC Staff; observers incl.\ \me}{2024 SX6}{\mpec{2024-T12}}{2024 Oct.}{\bib{2024MPEC....T...12F}}
+\pub{MPC Staff; observers incl.\ \me}{Comet P/2024 R3 (PANSTARRS)}{\mpec{2024-S11}}{2024 Sept.}{\bib{2024MPEC....S...11H}}
+\pub{D.~D.~Balam, \me}{DAO photometric follow-up of selected transients}{\tns{2024-249}}{2024 Sept.}{\bib{2024TNSAN.249....1B}}
+\pub{MPC Staff; observers incl.\ \me}{Comet P/2024 Q1 (PANSTARRS)}{\mpec{2024-Q87}}{2024 Aug.}{\bib{2024MPEC....Q...87M}}
+\pub{MPC Staff; observers incl.\ \me}{Observations and Orbits of Comets and A/ Objects}{\mpec{2024-Q20}}{2024 Aug.}{\bib{2024MPEC....Q...20F}}
+\pub{MPC Staff; observers D.~D.~Balam, \me}{2024 PZ5}{\mpec{2024-P176}}{2024 Aug.}{\bib{2024MPEC....P..176W}}
+\pub{MPC Staff; observers D.~D.~Balam, \me}{2024 PY5}{\mpec{2024-P175}}{2024 Aug.}{\bib{2024MPEC....P..175G}}
+\pub{MPC Staff; observers D.~D.~Balam, \me}{Observations and Orbits of Comets and A/ Objects}{\mpec{2024-P125}}{2024 Aug.}{\bib{2024MPEC....P..125P}}
+\pub{D.~D.~Balam, \me}{DAO photometric follow-up of selected transients (Aug.\ 2024)}{\tns{2024-223}}{2024 Aug.}{\bib{2024TNSAN.223....1B}}
+\pub{D.~D.~Balam, \me}{DAO photometric follow-up of selected transients}{\tns{2024-213}}{2024 Aug.}{\bib{2024TNSAN.213....1B}}
+\pub{MPC Staff; observers D.~D.~Balam, \me}{Observations and Orbits of Comets and A/ Objects}{\mpec{2024-P23}}{2024 Aug.}{\bib{2024MPEC....P...23.}}
+\pub{D.~D.~Balam, \me}{DAO photometric follow-up of selected optical transients}{\tns{2024-212}}{2024 Jul.}{\bib{2024TNSAN.212....1B}}
+\pub{MPC Staff (joint multi-team update)}{Daily Orbit Update (2024 July 26)}{\mpec{2024-O58}}{2024 Jul.}{\bib{2024MPEC....O...58.}}
+\pub{MPC Staff; observers incl.\ \me}{2024 NN3}{\mpec{2024-O03}}{2024 Jul.}{\bib{2024MPEC....O....3R}}
+\pub{MPC Staff; observers incl.\ \me}{Observations and Orbits of Comets and A/ Objects}{\mpec{2024-N144}}{2024 Jul.}{\bib{2024MPEC....N..144S}}
+\pub{D.~D.~Balam, \me}{DAO \& RAO photometric follow-up of selected transients}{\tns{2024-163}}{2024 Jun.}{\bib{2024TNSAN.163....1B}}
+\pub{MPC Staff; observers incl.\ \me}{Observations and Orbits of Comets and A/ Objects}{\mpec{2024-M41}}{2024 Jun.}{\bib{2024MPEC....M...41K}}
+\pub{\me, D.~D.~Balam}{Multi-filter \& multi-site follow-up of selected transients}{\tns{2024-156}}{2024 Jun.}{\bib{2024TNSAN.156....1H}}
+\pub{\me, D.~D.~Balam}{RAO photometric follow-up of three optical transients}{\tns{2024-152}}{2024 Jun.}{\bib{2024TNSAN.152....1H}}
+\end{publist}
+
+% ------------------------------------------------------------------
+\sechead{SCHOLARSHIPS, AWARDS AND HONOURS}
+
+\begin{awards}
+\award{\fillin{Year}}{Office of the Vice-Provost (Libraries and Cultural Resources) Award, for a research communication video on machine learning in biophysics}{Students' Union Undergraduate Research Symposium, University of Calgary}{\fillin{\$}}
+\award{\fillin{Year}}{Minor planet (542568) Erichess named in my honour}{International Astronomical Union (named by discoverer D.~D.~Balam)}{--}
+\award{\fillin{Year}}{\fillin{Scholarship name}}{\fillin{Granting body}}{\fillin{\$}}
+\award{\fillin{Year}}{\fillin{Scholarship name}}{\fillin{Granting body}}{\fillin{\$}}
+\end{awards}
+
+% ------------------------------------------------------------------
+\sechead{PRESENTATIONS AND SCIENCE COMMUNICATION}
+
+\subhead{PRESENTATIONS}
+\talk{\fillin{Year}}{This Could Revolutionize Biophysics Overnight}{Students' Union Undergraduate Research Symposium, University of Calgary}{Five-minute research video; won the Office of the Vice-Provost (LCR) Award}
+% Research talks and posters are listed under COMMUNICATION above.
+
+\subhead{MEDIA AND PUBLIC OUTREACH}
+\bitem{Featured in ``Meet Eric Hess'', UCalgary Science Careers (Mar.\ 2025).}
+\bitem{Interviewed by the \emph{Calgary Herald} and CTV News at the RAO's public viewing of the partial solar eclipse (Apr.\ 2024).}
+\bitem{Helped run a national livestream of solar images from the RAO's telescopes (2022).}
+\bitem{Public videos and articles on near-Earth asteroid tracking, machine learning in biophysics, and reading scientific literature.}
+\bitem{Digital artwork published in a University of Calgary science-communication book for children.}
+
+% ------------------------------------------------------------------
+\sechead{EMPLOYMENT HISTORY}
+
+\subhead{RESEARCH AND OTHER POSITIONS}
+\entry{May 2026 -- present}{Graduate Research Assistant -- Engel Lab, University of Calgary}{Supervisor: Dr.\ Megan Engel \fillin{phone / email}}
+\entry{May 2025 -- Apr.\ 2026}{Undergraduate Research Assistant -- Engel Lab, University of Calgary}{Supervisor: Dr.\ Megan Engel}
+\entry{Apr.\ 2023 -- Aug.\ 2024}{Astrophysics Intern -- Rothney Astrophysical Observatory, Priddis, Alberta}{Supervisors: Dr.\ Phil Langill (RAO); Dr.\ D.~D.\ Balam (DAO) \fillin{contact}}
+\entry{Dec.\ 2021 -- Sept.\ 2024}{Coordinator of Volunteers -- Rothney Astrophysical Observatory}{}
+\entry{Jun.\ -- Sept.\ 2022}{Summer Student -- Rothney Astrophysical Observatory}{}
+\entry{Nov.\ -- Dec.\ 2021}{Volunteer -- Rothney Astrophysical Observatory}{}
+\entry{Apr.\ 2019 -- Mar.\ 2020}{Crew Member -- McDonald's, Calgary, Alberta}{}
+
+\subhead{TEACHING ASSISTANTSHIPS}
+\begin{taentries}
+\ta{\fillin{Fall 20XX}}{\fillin{BIOL XXX}: \fillin{Course title}}{\fillin{Dr.\ Instructor}}{\fillin{Duties, e.g.\ labs, tutorials, grading (optional)}}
+\ta{\fillin{Winter 20XX}}{\fillin{PHYS XXX}: \fillin{Course title}}{\fillin{Dr.\ Instructor}}{}
+\end{taentries}
+
+% ------------------------------------------------------------------
+\sechead{TECHNICAL SKILLS}
+
+\bitem{\textbf{Scientific computing:} Python (JAX, JAX-MD, PyTorch), graph neural networks, molecular dynamics and Brownian dynamics, Monte Carlo methods.}
+\bitem{\textbf{Simulation and visualisation:} oxDNA, oxView, GROMACS, VMD.}
+\bitem{\textbf{Astronomy:} IRAF, CANFAR, SkyNet Robotic Telescope Network, astrometry and photometry, CCD data reduction.}
+\bitem{\textbf{Infrastructure:} Linux, SSH, SLURM, HPC clusters, Git/GitHub, React.}
+\bitem{\textbf{Open-source software:} contributor to Mythos (fitting coarse-grained models to experimental data, 2026); author of a Gaia DR3 cone-search tool (2025) and RAO Skywatch, a web app for RAO cameras and instruments (2025).}
+
+% ------------------------------------------------------------------
+\sechead{PERSONAL ACCOMPLISHMENTS}
+
+\bitem{\textbf{Speedcubing (World Cube Association):} ranked 11th in Canada for 3x3x3 Blindfolded mean (37.41~s) and 20th for single (27.91~s); 21st in Canada in 3x3x3 Multi-Blind (10/11 cubes in 49:28). 17 competitions, 19 medals (rankings as of \cvdate).}
+\bitem{\textbf{Music} (guitar since age 5, plus piano and voice). Recordings on Spotify:}
+{\leftskip=1.1em
+\bitem{\emph{Just Me} (album, 2026): all instruments, vocals and production by me; includes two originals, ``I Can Fly (In My Dreams)'' and ``Sing to You''.}
+\bitem{\emph{Hess, Balam \& Shillington, Vol.\ 4} (album, 2026), with Dave Balam and Don Shillington.}
+\bitem{\emph{Forty Below} (single, 2026), with Dave Balam and Don Shillington.}
+\par}
+\bitem{\textbf{Russian (self-taught):} about 650 hours of study and a vocabulary of more than 11,000 words; can hold a 5--10 minute everyday conversation with a native speaker.}
+\bitem{\textbf{Digital art:} illustration in Procreate, including published work.}
+
+% ------------------------------------------------------------------
+\sechead{REFERENCES}
+\begin{center}
+Available on request. \fillin{Or list referees: name, title, institution, email.}
+\end{center}
+
+\end{document}
